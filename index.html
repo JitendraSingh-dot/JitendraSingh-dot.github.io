@@ -1,36 +1,49 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Meri Website</title>
-  <style>
-    body {
-      text-align: center;
-      font-family: Arial;
-      background: #0f172a;
-      color: white;
-      padding-top: 50px;
-    }
-    button {
-      padding: 12px 25px;
-      font-size: 18px;
-      margin: 10px;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-    .green { background: green; color: white; }
-    .red { background: red; color: white; }
-  </style>
+  <title>Kids Cartoon Maker</title>
 </head>
+<body style="text-align:center; background:#87CEEB;">
 
-<body>
-  <h1>🙏 Welcome Bhai 🙏</h1>
-  <p>Ye meri pehli website hai</p>
+<h2>🐰 Kids Cartoon</h2>
+<canvas id="game" width="500" height="300" style="background:white;"></canvas>
+<br><br>
+<button onclick="start()">▶ Play Cartoon</button>
 
-  <h2>Game Demo</h2>
-  <button class="green">GREEN</button>
-  <button class="red">RED</button>
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+let x = 0;
 
-  <p>⚠️ Ye sirf demo hai</p>
+function draw(){
+  ctx.clearRect(0,0,500,300);
+
+  // face
+  ctx.fillStyle = "yellow";
+  ctx.beginPath();
+  ctx.arc(x+50,150,30,0,Math.PI*2);
+  ctx.fill();
+
+  // eyes
+  ctx.fillStyle = "black";
+  ctx.beginPath();
+  ctx.arc(x+40,140,5,0,Math.PI*2);
+  ctx.arc(x+60,140,5,0,Math.PI*2);
+  ctx.fill();
+
+  // mouth
+  ctx.beginPath();
+  ctx.arc(x+50,155,10,0,Math.PI);
+  ctx.stroke();
+
+  x += 2;
+  if(x > 500) x = -50;
+}
+
+function start(){
+  setInterval(draw,30);
+}
+</script>
+
 </body>
 </html>
